@@ -34,7 +34,10 @@ export function MovieForm({ disabled, onAdd }: MovieFormProps) {
       <form onSubmit={(event) => void handleSubmit(event)}>
         <label>
           Название фильма
-          <input value={title} onChange={(event) => setTitle(event.target.value)} />
+          <input value={title} onChange={(event) => {
+  setTitle(event.target.value);
+  setError('');
+}} />
         </label>
         <button disabled={disabled || isSending}>Добавить</button>
       </form>
