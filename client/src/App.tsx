@@ -6,6 +6,7 @@ import type { Movie, RequestStatus } from './types';
 export function App() {
   const [movies, setMovies] = useState<Movie[]>([]);
   const [status, setStatus] = useState<RequestStatus>('loading');
+  const [query, setQuery] = useState('');
 
   useEffect(() => {
     async function loadMovies() {
@@ -31,6 +32,7 @@ export function App() {
     if (!response.ok) throw new Error('POST /api/movies: ' + response.status);
     const created = (await response.json()) as Movie;
     setMovies((current) => [...current, created]);
+    setQuery('');
   }
 
   return (
@@ -41,7 +43,7 @@ export function App() {
       {status === 'error' && (
         <p role="alert">Не удалось загрузить фильмы. Проверьте, что сервер работает, и обновите страницу.</p>
       )}
-      {status === 'ready' && <MovieList movies={movies} />}
+      {status === 'ready' && <MovieList movies={movies} query={query} onQueryChange={setQuery} />}
     </main>
   );
 }
